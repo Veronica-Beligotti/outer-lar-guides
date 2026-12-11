@@ -57,7 +57,7 @@ def build_PMMA_BBT_optical_properties(BBT_concentration):
     SCINT = np.where(wl >= 380, WLS_scint_spectrum[idx_scint], 0.0)
 
     # BBT attenuation above 430 nm, intrinsic PMMA below
-    ABS = np.where(wl < 260, 1000.0, np.where( wl >= 430, wls_vals, _pmma_intrinsic_abs_length(wl)))
+    ABS = np.where(wl < 260, 0.0001, np.where( wl >= 430, wls_vals, _pmma_intrinsic_abs_length(wl)))
 
     RAYLEIGH = _pmma_rayleigh_length(wl)
 
